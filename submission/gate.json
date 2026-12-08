@@ -1,6 +1,6 @@
 {
- "max_mean_kld": null,
- "min_same_top_pct": null,
- "max_vi_drop_pts": null,
- "why": ""
+  "max_mean_kld": 0.1,
+  "min_same_top_pct": 85,
+  "max_vi_drop_pts": 5,
+  "why": "Với tier thử nhanh 0.6B, giới hạn mean KLD ở 0,10 và yêu cầu giữ ít nhất 85% lựa chọn top-1 của BF16. Chấp nhận tụt tối đa 5 điểm phần trăm trên 30 task tiếng Việt, tương đương tối đa một câu."
 }

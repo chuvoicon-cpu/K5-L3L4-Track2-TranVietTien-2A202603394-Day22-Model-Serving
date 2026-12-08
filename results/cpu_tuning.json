@@ -1,0 +1,674 @@
+{
+ "created": "2026-12-08T19:48:13+0700",
+ "engine": "llama.cpp version: 1.1.1-dev (build 12977, commit 1579b0254) built with GNU 11.4.0 for Linux x86_64",
+ "machine": {
+  "os": "Linux 7.0.0-44-generic",
+  "arch": "x86_64",
+  "python": "3.14.4",
+  "chip": "Intel(R) Core(TM) i7-8650U CPU @ 1.90GHz",
+  "ram_gb": 15
+ },
+ "model": "Qwen3-0.6B-Q8_0.gguf",
+ "ctx": 4096,
+ "np": 1,
+ "slo": {
+  "ttft_p95_s": 2.0,
+  "itl_s": 0.1
+ },
+ "load": {
+  "kind": "sequential warm diagnostic",
+  "prefix": "shared",
+  "n_predict": 32,
+  "ignore_eos": true,
+  "request_indices": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "warmup": "same as sweep"
+ },
+ "variants": [
+  {
+   "variant": "baseline",
+   "flags": [
+    "-t",
+    "4",
+    "-tb",
+    "4",
+    "-ngl",
+    "0",
+    "-fa",
+    "auto"
+   ],
+   "server_log": "results/logs/tuning-baseline.log",
+   "summary": {
+    "n": 8,
+    "n_ok": 8,
+    "n_err": 0,
+    "errors": [],
+    "wall_s": 67.326,
+    "ttft_p50_s": 3.654448074998072,
+    "ttft_p95_s": 4.284061386999383,
+    "ttft_max_s": 4.284061386999383,
+    "itl_p50_s": 0.14672354335491564,
+    "itl_p95_s": 0.17349064659262053,
+    "throughput_tok_s": 3.728118762568958,
+    "achieved_rps": 0.11882450239263612,
+    "goodput_rps": 0.0,
+    "slo_ok_frac": 0.0,
+    "offered_rps": null,
+    "stable": null
+   },
+   "requests": [
+    {
+     "ok": true,
+     "error": "",
+     "ttft_s": 3.653819647999626,
+     "e2e_s": 8.203346905000217,
+     "n_out": 32,
+     "itl_mean_s": 0.14672354335491564,
+     "prompt_n": 41,
+     "cache_n": 2986,
+     "prompt_ms": 3643.604,
+     "predicted_per_second": 6.815598486497419
+    },
+    {
+     "ok": true,
+     "error": "",
+     "ttft_s": 3.4740171100020234,
+     "e2e_s": 8.0672192359998,
+     "n_out": 32,
+     "itl_mean_s": 0.1481356514516172,
+     "prompt_n": 40,
+     "cache_n": 2992,
+     "prompt_ms": 3463.7,
+     "predicted_per_second": 6.750572655433568
+    },
+    {
+     "ok": true,
+     "error": "",
+     "ttft_s": 4.284061386999383,
+     "e2e_s": 8.751375848998578,
+     "n_out": 32,
+     "itl_mean_s": 0.1440746075806542,
+     "prompt_n": 50,
+     "cache_n": 2990,
+     "prompt_ms": 4273.825,
+     "predicted_per_second": 6.940966186971269
+    },
+    {
+     "ok": true,
+     "error": "",
+     "ttft_s": 3.616255983000883,
+     "e2e_s": 8.159622724000656,
+     "n_out": 32,
+     "itl_mean_s": 0.14651547677415017,
+     "prompt_n": 42,
+     "cache_n": 2990,
+     "prompt_ms": 3607.064,
+     "predicted_per_second": 6.825310364475977
+    },
+    {
+     "ok": true,
+     "error": "",
+     "ttft_s": 4.028069809002773,
+     "e2e_s": 8.607020164003188,
+     "n_out": 32,
+     "itl_mean_s": 0.14766627167738344,
+     "prompt_n": 47,
+     "cache_n": 2992,
+     "prompt_ms": 4017.931,
+     "predicted_per_second": 6.772199378792705
+    },
+    {
+     "ok": true,
+     "error": "",
+     "ttft_s": 3.8496190620026027,
+     "e2e_s": 8.340187961999618,
+     "n_out": 32,
+     "itl_mean_s": 0.14482456016119086,
+     "prompt_n": 43,
+     "cache_n": 2990,
+     "prompt_ms": 3840.19,
+     "predicted_per_second": 6.90494826411828
+    },
+    {
+     "ok": true,
+     "error": "",
+     "ttft_s": 3.90322751200074,
+     "e2e_s": 8.857552934001433,
+     "n_out": 31,
+     "itl_mean_s": 0.16510388386668637,
+     "prompt_n": 45,
+     "cache_n": 2992,
+     "prompt_ms": 3893.607,
+     "predicted_per_second": 6.258541142135305
+    },
+    {
+     "ok": true,
+     "error": "",
+     "ttft_s": 3.654448074998072,
+     "e2e_s": 8.33985560200017,
+     "n_out": 28,
+     "itl_mean_s": 0.17349064659262053,
+     "prompt_n": 42,
+     "cache_n": 2990,
+     "prompt_ms": 3640.88,
+     "predicted_per_second": 6.617913282280046
+    }
+   ]
+  },
+  {
+   "variant": "flash-off",
+   "flags": [
+    "-t",
+    "4",
+    "-tb",
+    "4",
+    "-ngl",
+    "0",
+    "-fa",
+    "off"
+   ],
+   "server_log": "results/logs/tuning-flash-off.log",
+   "summary": {
+    "n": 8,
+    "n_ok": 8,
+    "n_err": 0,
+    "errors": [],
+    "wall_s": 27.068,
+    "ttft_p50_s": 0.9544024219976563,
+    "ttft_p95_s": 1.0729401850003342,
+    "ttft_max_s": 1.0729401850003342,
+    "itl_p50_s": 0.08001733879997724,
+    "itl_p95_s": 0.08942798525930373,
+    "throughput_tok_s": 9.12506075757286,
+    "achieved_rps": 0.29554852656106434,
+    "goodput_rps": 0.29554852656106434,
+    "slo_ok_frac": 1.0,
+    "offered_rps": null,
+    "stable": null
+   },
+   "requests": [
+    {
+     "ok": true,
+     "error": "",
+     "ttft_s": 0.9823560010008805,
+     "e2e_s": 3.353113196000777,
+     "n_out": 30,
+     "itl_mean_s": 0.0817197005171379,
+     "prompt_n": 41,
+     "cache_n": 2986,
+     "prompt_ms": 973.543,
+     "predicted_per_second": 13.080958049367535
+    },
+    {
+     "ok": true,
+     "error": "",
+     "ttft_s": 0.8603111810007249,
+     "e2e_s": 3.257405241001834,
+     "n_out": 30,
+     "itl_mean_s": 0.08263829048280905,
+     "prompt_n": 40,
+     "cache_n": 2992,
+     "prompt_ms": 851.393,
+     "predicted_per_second": 12.938981017680074
+    },
+    {
+     "ok": true,
+     "error": "",
+     "ttft_s": 1.0729401850003342,
+     "e2e_s": 3.5141108770003484,
+     "n_out": 32,
+     "itl_mean_s": 0.0787148280322717,
+     "prompt_n": 50,
+     "cache_n": 2990,
+     "prompt_ms": 1063.923,
+     "predicted_per_second": 12.704480665419716
+    },
+    {
+     "ok": true,
+     "error": "",
+     "ttft_s": 0.9010121559986146,
+     "e2e_s": 3.3837674999995215,
+     "n_out": 32,
+     "itl_mean_s": 0.08005475299996173,
+     "prompt_n": 42,
+     "cache_n": 2990,
+     "prompt_ms": 892.356,
+     "predicted_per_second": 12.491739333666448
+    },
+    {
+     "ok": true,
+     "error": "",
+     "ttft_s": 1.0478980240004603,
+     "e2e_s": 3.4854069389984943,
+     "n_out": 32,
+     "itl_mean_s": 0.07859361987087346,
+     "prompt_n": 47,
+     "cache_n": 2992,
+     "prompt_ms": 1038.856,
+     "predicted_per_second": 12.724212945860526
+    },
+    {
+     "ok": true,
+     "error": "",
+     "ttft_s": 0.9544024219976563,
+     "e2e_s": 3.3678702159995737,
+     "n_out": 32,
+     "itl_mean_s": 0.07781909074201981,
+     "prompt_n": 43,
+     "cache_n": 2990,
+     "prompt_ms": 945.709,
+     "predicted_per_second": 12.85064647042486
+    },
+    {
+     "ok": true,
+     "error": "",
+     "ttft_s": 0.9803369260007457,
+     "e2e_s": 3.3817691069998546,
+     "n_out": 31,
+     "itl_mean_s": 0.08001733879997724,
+     "prompt_n": 45,
+     "cache_n": 2992,
+     "prompt_ms": 971.915,
+     "predicted_per_second": 12.914229105922924
+    },
+    {
+     "ok": true,
+     "error": "",
+     "ttft_s": 0.9094060520001221,
+     "e2e_s": 3.3248698440002045,
+     "n_out": 28,
+     "itl_mean_s": 0.08942798525930373,
+     "prompt_n": 42,
+     "cache_n": 2990,
+     "prompt_ms": 901.015,
+     "predicted_per_second": 12.838932281258762
+    }
+   ]
+  },
+  {
+   "variant": "threads-8",
+   "flags": [
+    "-t",
+    "8",
+    "-tb",
+    "8",
+    "-ngl",
+    "0",
+    "-fa",
+    "auto"
+   ],
+   "server_log": "results/logs/tuning-threads-8.log",
+   "summary": {
+    "n": 8,
+    "n_ok": 8,
+    "n_err": 0,
+    "errors": [],
+    "wall_s": 79.732,
+    "ttft_p50_s": 3.760979070000758,
+    "ttft_p95_s": 4.708740715002932,
+    "ttft_max_s": 4.708740715002932,
+    "itl_p50_s": 0.18550781177421619,
+    "itl_p95_s": 0.2780235388386392,
+    "throughput_tok_s": 3.1480598929902768,
+    "achieved_rps": 0.1003365702945108,
+    "goodput_rps": 0.0,
+    "slo_ok_frac": 0.0,
+    "offered_rps": null,
+    "stable": null
+   },
+   "requests": [
+    {
+     "ok": true,
+     "error": "",
+     "ttft_s": 3.308764859997609,
+     "e2e_s": 9.778627460997086,
+     "n_out": 32,
+     "itl_mean_s": 0.20863387506453304,
+     "prompt_n": 41,
+     "cache_n": 2986,
+     "prompt_ms": 3293.429,
+     "predicted_per_second": 4.793164885026663
+    },
+    {
+     "ok": true,
+     "error": "",
+     "ttft_s": 4.708740715002932,
+     "e2e_s": 13.329312858000776,
+     "n_out": 32,
+     "itl_mean_s": 0.2780235388386392,
+     "prompt_n": 40,
+     "cache_n": 2992,
+     "prompt_ms": 4698.258,
+     "predicted_per_second": 3.5964178749857303
+    },
+    {
+     "ok": true,
+     "error": "",
+     "ttft_s": 4.192584902000817,
+     "e2e_s": 9.525708184002724,
+     "n_out": 32,
+     "itl_mean_s": 0.17196004690319364,
+     "prompt_n": 50,
+     "cache_n": 2990,
+     "prompt_ms": 4174.441,
+     "predicted_per_second": 5.815312430474188
+    },
+    {
+     "ok": true,
+     "error": "",
+     "ttft_s": 3.6912050179998914,
+     "e2e_s": 9.223631624001428,
+     "n_out": 31,
+     "itl_mean_s": 0.18439452516674162,
+     "prompt_n": 42,
+     "cache_n": 2990,
+     "prompt_ms": 3679.849,
+     "predicted_per_second": 5.604895713683123
+    },
+    {
+     "ok": true,
+     "error": "",
+     "ttft_s": 3.8847801909978443,
+     "e2e_s": 9.726015811997058,
+     "n_out": 30,
+     "itl_mean_s": 0.20137277927592392,
+     "prompt_n": 47,
+     "cache_n": 2992,
+     "prompt_ms": 3874.299,
+     "predicted_per_second": 5.308932793192235
+    },
+    {
+     "ok": true,
+     "error": "",
+     "ttft_s": 4.0751080680020095,
+     "e2e_s": 9.513663597001141,
+     "n_out": 32,
+     "itl_mean_s": 0.1753788678064255,
+     "prompt_n": 43,
+     "cache_n": 2990,
+     "prompt_ms": 4064.549,
+     "predicted_per_second": 5.702108952586964
+    },
+    {
+     "ok": true,
+     "error": "",
+     "ttft_s": 3.760979070000758,
+     "e2e_s": 9.512184942002932,
+     "n_out": 32,
+     "itl_mean_s": 0.18550781177421619,
+     "prompt_n": 45,
+     "cache_n": 2992,
+     "prompt_ms": 3745.857,
+     "predicted_per_second": 5.390602163300815
+    },
+    {
+     "ok": true,
+     "error": "",
+     "ttft_s": 3.585532196000713,
+     "e2e_s": 9.122502483001881,
+     "n_out": 30,
+     "itl_mean_s": 0.19087528520698283,
+     "prompt_n": 42,
+     "cache_n": 2990,
+     "prompt_ms": 3568.984,
+     "predicted_per_second": 5.600323012178896
+    }
+   ]
+  }
+ ],
+ "vi_flash_off": {
+  "n": 30,
+  "correct": 23,
+  "score_pct": 76.66666666666667,
+  "items": [
+   {
+    "id": "vi00",
+    "kind": "weight_sum",
+    "ok": true,
+    "answer": "910",
+    "output": "364 + 368 + 178 = 910 kg.",
+    "error": ""
+   },
+   {
+    "id": "vi01",
+    "kind": "plate",
+    "ok": true,
+    "answer": "51C-205.66",
+    "output": "Biển số: 51C-205.66",
+    "error": ""
+   },
+   {
+    "id": "vi02",
+    "kind": "depot_city",
+    "ok": true,
+    "answer": "Cần Thơ",
+    "output": "Cần Thơ",
+    "error": ""
+   },
+   {
+    "id": "vi03",
+    "kind": "cod_rule",
+    "ok": true,
+    "answer": "không",
+    "output": "Không.",
+    "error": ""
+   },
+   {
+    "id": "vi04",
+    "kind": "status",
+    "ok": true,
+    "answer": "chờ lấy hàng",
+    "output": "chờ lấy hàng",
+    "error": ""
+   },
+   {
+    "id": "vi05",
+    "kind": "overload",
+    "ok": false,
+    "answer": "có",
+    "output": "Không.",
+    "error": ""
+   },
+   {
+    "id": "vi06",
+    "kind": "count",
+    "ok": true,
+    "answer": "6",
+    "output": "Số đơn chờ xe: 6",
+    "error": ""
+   },
+   {
+    "id": "vi07",
+    "kind": "phone3",
+    "ok": true,
+    "answer": "969",
+    "output": "3 chữ số cuối: 969",
+    "error": ""
+   },
+   {
+    "id": "vi08",
+    "kind": "time_add",
+    "ok": false,
+    "answer": "16:45",
+    "output": "15:15 + 90 phút = 16:05",
+    "error": ""
+   },
+   {
+    "id": "vi09",
+    "kind": "medical",
+    "ok": true,
+    "answer": "có",
+    "output": "có",
+    "error": ""
+   },
+   {
+    "id": "vi10",
+    "kind": "weight_sum",
+    "ok": true,
+    "answer": "1846",
+    "output": "Tổng khối lượng ba kiện là 736 + 365 + 745 = 1846 kg.",
+    "error": ""
+   },
+   {
+    "id": "vi11",
+    "kind": "plate",
+    "ok": true,
+    "answer": "36K-226.84",
+    "output": "biển số 36K-226.84",
+    "error": ""
+   },
+   {
+    "id": "vi12",
+    "kind": "depot_city",
+    "ok": true,
+    "answer": "Hà Nội",
+    "output": "Hà Nội",
+    "error": ""
+   },
+   {
+    "id": "vi13",
+    "kind": "cod_rule",
+    "ok": true,
+    "answer": "không",
+    "output": "Không.",
+    "error": ""
+   },
+   {
+    "id": "vi14",
+    "kind": "status",
+    "ok": true,
+    "answer": "đã giao",
+    "output": "đã giao",
+    "error": ""
+   },
+   {
+    "id": "vi15",
+    "kind": "overload",
+    "ok": true,
+    "answer": "không",
+    "output": "Không.",
+    "error": ""
+   },
+   {
+    "id": "vi16",
+    "kind": "count",
+    "ok": true,
+    "answer": "5",
+    "output": "Số đơn chờ xe: 5",
+    "error": ""
+   },
+   {
+    "id": "vi17",
+    "kind": "phone3",
+    "ok": false,
+    "answer": "083",
+    "output": "Ba số cuối điện thoại của khách là 9083.",
+    "error": ""
+   },
+   {
+    "id": "vi18",
+    "kind": "time_add",
+    "ok": true,
+    "answer": "14:45",
+    "output": "14:45",
+    "error": ""
+   },
+   {
+    "id": "vi19",
+    "kind": "medical",
+    "ok": false,
+    "answer": "không",
+    "output": "có",
+    "error": ""
+   },
+   {
+    "id": "vi20",
+    "kind": "weight_sum",
+    "ok": true,
+    "answer": "1674",
+    "output": "Tổng khối lượng ba kiện là 232 + 747 + 695 = 1674 kg.",
+    "error": ""
+   },
+   {
+    "id": "vi21",
+    "kind": "plate",
+    "ok": true,
+    "answer": "43H-423.61",
+    "output": "Biển số: 43H-423.61",
+    "error": ""
+   },
+   {
+    "id": "vi22",
+    "kind": "depot_city",
+    "ok": true,
+    "answer": "Đà Nẵng",
+    "output": "DN1 = Đà Nẵng.",
+    "error": ""
+   },
+   {
+    "id": "vi23",
+    "kind": "cod_rule",
+    "ok": true,
+    "answer": "không",
+    "output": "Không.",
+    "error": ""
+   },
+   {
+    "id": "vi24",
+    "kind": "status",
+    "ok": true,
+    "answer": "giao thất bại",
+    "output": "giao thất bại",
+    "error": ""
+   },
+   {
+    "id": "vi25",
+    "kind": "overload",
+    "ok": false,
+    "answer": "có",
+    "output": "Không.",
+    "error": ""
+   },
+   {
+    "id": "vi26",
+    "kind": "count",
+    "ok": true,
+    "answer": "4",
+    "output": "Số đơn chờ xe: 4",
+    "error": ""
+   },
+   {
+    "id": "vi27",
+    "kind": "phone3",
+    "ok": true,
+    "answer": "716",
+    "output": "3 chữ số cuối: 716",
+    "error": ""
+   },
+   {
+    "id": "vi28",
+    "kind": "time_add",
+    "ok": false,
+    "answer": "11:30",
+    "output": "10:00 + 90 phút = 19:00",
+    "error": ""
+   },
+   {
+    "id": "vi29",
+    "kind": "medical",
+    "ok": false,
+    "answer": "không",
+    "output": "Có.",
+    "error": ""
+   }
+  ]
+ }
+}
